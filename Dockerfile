@@ -1,10 +1,10 @@
-FROM crashvb/supervisord:202303200348@sha256:1c05cdea0ff8ab86c651273b4b9aae5f63e5763860f651f3624ac7f630ea10d4
+FROM crashvb/supervisord:202508010207@sha256:3da6ccd0b750c1895c467794e49673b3897c5f9568486dc5a97019cfc0e006b5
 ARG org_opencontainers_image_created=undefined
 ARG org_opencontainers_image_revision=undefined
 LABEL \
 	org.opencontainers.image.authors="Richard Davis <crashvb@gmail.com>" \
-	org.opencontainers.image.base.digest="sha256:1c05cdea0ff8ab86c651273b4b9aae5f63e5763860f651f3624ac7f630ea10d4" \
-	org.opencontainers.image.base.name="crashvb/supervisord:202303200348" \
+	org.opencontainers.image.base.digest="sha256:3da6ccd0b750c1895c467794e49673b3897c5f9568486dc5a97019cfc0e006b5" \
+	org.opencontainers.image.base.name="crashvb/supervisord:202508010207" \
 	org.opencontainers.image.created="${org_opencontainers_image_created}" \
 	org.opencontainers.image.description="Image containing cron." \
 	org.opencontainers.image.licenses="Apache-2.0" \
