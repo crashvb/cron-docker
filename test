@@ -1,0 +1,44 @@
+#!/bin/bash
+
+docker-apt-install shunit2 || exit 1
+
+function oneTimeSetUp()
+{
+	/usr/bin/supervisord --configuration=/etc/supervisor/supervisord.conf &
+	supervisor_pid=${!}
+}
+
+function oneTimeTearDown()
+{
+	[[ -n "${supervisor_pid}" ]] || return 0
+	kill "${supervisor_pid}"
+	wait "${supervisor_pid}"
+	unset supervisor_pid
+}
+
+function testCronEntries()
+{
+	local owner
+	assertEquals "Expand the log truncation schedule" \
+		"${CRON_TRUNCATION_SCHEDULE:?} root >/var/log/cron.log 2>&1" "$(< /etc/cron.d/truncate_cron_log)"
+	assertEquals "Preserve literal shell variables" "${CRONTAB_LITERAL:?}" "$(< /etc/cron.d/literal)"
+	assertFalse "Skip empty entries" "[ -e /etc/cron.d/empty ]"
+	owner="$(stat --format=%U:%a /etc/cron.d/literal)"
+	assertEquals "Cron file owner and permissions" root:644 "${owner}"
+	assertTrue "Cron log exists" "[ -f /var/log/cron.log ]"
+}
+
+function testCronDaemon()
+{
+	local i
+	for ((i=0; i<50; i++)) ; do
+		if [[ -s /var/run/crond.pid ]] && kill -0 "$(< /var/run/crond.pid)" 2>/dev/null ; then
+			return 0
+		fi
+		sleep 0.1
+	done
+
+	fail "Cron daemon did not start"
+}
+
+source /usr/bin/shunit2

@@ -48,7 +48,7 @@ status:
 stop:
 	-@docker stop $(ARGS) $(name)
 
-test: test
+test:
 	docker create \
 		--name=$(name)-test \
 		--rm=true \
